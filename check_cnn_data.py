@@ -10,7 +10,7 @@ images = np.load(os.path.join(DATA_FOLDER, "images.npy"))
 prices = np.load(os.path.join(DATA_FOLDER, "prices.npy"))
 house_ids = np.load(os.path.join(DATA_FOLDER, "house_ids.npy"))
 
-print("==== CNN DATA CHECK =====")
+print("===== CNN DATA CHECK =====")
 
 print("Images shape:", images.shape)
 print("Prices shape:", prices.shape)
