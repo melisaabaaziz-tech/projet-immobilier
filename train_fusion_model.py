@@ -12,7 +12,7 @@ PROCESSED = os.path.join(
     "data", "row", "houses_dataset", "processed"
 )
 
-# 2. Load predictions
+# 2. Load predictions:
 train_df = pd.read_csv(
     os.path.join(PROCESSED, "fusion_train_predictions.csv")
 )
