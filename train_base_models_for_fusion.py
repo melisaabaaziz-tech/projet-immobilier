@@ -15,7 +15,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import make_pipeline
 from sklearn.ensemble import RandomForestRegressor
 
-# 1. Paths
+# 1.Paths
 DATA_FOLDER = os.path.join("data", "row", "houses_dataset")
 PROCESSED = os.path.join(DATA_FOLDER, "processed")
 
