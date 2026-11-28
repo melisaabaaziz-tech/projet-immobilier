@@ -1,5 +1,5 @@
 
-import numpy as np
+
 import os
 
 DATA_FOLDER = os.path.join(
