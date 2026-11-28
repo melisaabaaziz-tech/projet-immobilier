@@ -7,9 +7,9 @@ from tensorflow.keras.applications import MobileNetV2
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from tensorflow.keras import layers, models
 
-# =====================================
+# ====================================
 # 1. تحديد مسار البيانات
-# =====================================
+# ====================================
 
 DATA_FOLDER = os.path.join(
     "data", "row", "houses_dataset", "processed"
