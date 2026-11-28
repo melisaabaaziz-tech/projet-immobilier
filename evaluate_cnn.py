@@ -17,7 +17,7 @@ DATA_FOLDER = os.path.join(
 
 # =====================================
 # 2. تحميل بيانات الاختبار
-# =====================================
+# ====================================
 
 X_test = np.load(os.path.join(DATA_FOLDER, "X_test.npy"))
 y_test = np.load(os.path.join(DATA_FOLDER, "y_test.npy"))
