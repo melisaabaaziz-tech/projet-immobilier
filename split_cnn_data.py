@@ -40,7 +40,7 @@ np.save(os.path.join(DATA_FOLDER, "y_test.npy"), y_test)
 np.save(os.path.join(DATA_FOLDER, "train_ids.npy"), house_ids[train_mask])
 np.save(os.path.join(DATA_FOLDER, "test_ids.npy"), house_ids[test_mask])
 
-# 6. عرض النتائج
+# 6.عرض النتائج
 print("===== DATA SPLIT RESULTS =====")
 print("Training images:", X_train.shape)
 print("Testing images:", X_test.shape)
