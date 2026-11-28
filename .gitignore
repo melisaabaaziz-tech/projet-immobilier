@@ -1,3 +1,10 @@
+.venv/
+venv/
 env/
 __pycache__/
 *.pyc
+*.h5
+*.keras
+*.pkl
+*.npy
+*.npz
