@@ -18,11 +18,11 @@ from tensorflow.keras.models import Model
 from tensorflow.keras.regularizers import l2
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
 
-# 1. Paths:
+# 1. Paths
 DATA_FOLDER = os.path.join("data", "row", "houses_dataset")
 PROCESSED = os.path.join(DATA_FOLDER, "processed")
 
-# 2. Load data:
+# 2. Load data
 X_train = np.load(os.path.join(PROCESSED, "X_train.npy"))
 X_test = np.load(os.path.join(PROCESSED, "X_test.npy"))
 
