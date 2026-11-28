@@ -10,7 +10,7 @@ from sklearn.metrics import (
     r2_score
 )
 
-# 1. Paths
+# 1  Paths
 PROCESSED = os.path.join(
     "data", "row", "houses_dataset", "processed"
 )
