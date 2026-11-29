@@ -7,26 +7,14 @@ from sklearn.metrics import mean_absolute_error
 from sklearn.metrics import mean_squared_error
 from sklearn.metrics import r2_score
 
-# =====================================
-# 1. تحديد مسار البيانات
-# =====================================
-
 DATA_FOLDER = os.path.join(
     "data", "row", "houses_dataset", "processed"
 )
-
-# =====================================
-# 2. تحميل بيانات الاختبار
-# ====================================
 
 X_test = np.load(os.path.join(DATA_FOLDER, "X_test.npy"))
 y_test = np.load(os.path.join(DATA_FOLDER, "y_test.npy"))
 test_ids = np.load(
     os.path.join(DATA_FOLDER, "test_ids.npy")
-)
-# =====================================
-# 3. تحميل النموذج المدرب
-# =====================================
 
 model = tf.keras.models.load_model(
     os.path.join(DATA_FOLDER, "cnn_house_price_model.keras")
