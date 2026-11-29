@@ -20,31 +20,23 @@ model = tf.keras.models.load_model(
     os.path.join(DATA_FOLDER, "cnn_house_price_model.keras")
 )
 
-# =====================================
-# 4. استرجاع معاملات تطبيع الأسعار
-# =====================================
 
 y_train = np.load(os.path.join(DATA_FOLDER, "y_train.npy"))
 
 price_mean = y_train.mean()
 price_std = y_train.std()
 
-# =====================================
-# 5. تجهيز الصور والتنبؤ
-# =====================================
+
 
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
 X_test = preprocess_input(X_test.astype("float32"))
 
 predictions_scaled = model.predict(X_test)
+ 
 
-# إعادة الأسعار إلى قيمتها الأصلية
 predictions = predictions_scaled.flatten() * price_std + price_mean
 
-# =====================================
-# 6. حساب مقاييس التقييم
-# =====================================
 
 mae = mean_absolute_error(y_test, predictions)
 
@@ -52,9 +44,7 @@ rmse = np.sqrt(mean_squared_error(y_test, predictions))
 
 r2 = r2_score(y_test, predictions)
 
-# =====================================
-# 7. عرض النتائج
-# =====================================
+
 
 print("\n===== CNN EVALUATION RESULTS =====")
 
@@ -70,9 +60,7 @@ for i in range(10):
         f"Actual: {y_test[i]:.2f} USD | "
         f"Predicted: {predictions[i]:.2f} USD"
     )
-# =====================================
-# 8. حفظ توقعات CNN
-# =====================================
+
 
 results = pd.DataFrame({
     "house_id": test_ids,
