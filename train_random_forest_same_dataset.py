@@ -15,9 +15,6 @@ from sklearn.metrics import (
     r2_score
 )
 
-# =====================================
-# 1. تحديد المسارات
-# =====================================
 
 DATA_FOLDER = os.path.join(
     "data", "row", "houses_dataset"
@@ -37,9 +34,6 @@ df = pd.read_csv(
 
 print("Dataset loaded:", df.shape)
 
-# =====================================
-# 3. تحميل نفس تقسيم CNN
-# =====================================
 
 train_ids = np.load(
     os.path.join(PROCESSED_FOLDER, "train_ids.npy")
@@ -54,10 +48,6 @@ df = df.set_index("house_id")
 train_df = df.loc[train_ids]
 test_df = df.loc[test_ids]
 
-# =====================================
-# 4. تحديد الخصائص والهدف
-# =====================================
-
 features = [
     "bedrooms",
     "bathrooms",
@@ -71,7 +61,6 @@ X_test = test_df[features].copy()
 y_train = train_df["price"]
 y_test = test_df["price"]
 
-# Zipcode يمثل الموقع، لذلك نتعامل معه كفئة
 X_train["zipcode"] = X_train["zipcode"].astype(str)
 X_test["zipcode"] = X_test["zipcode"].astype(str)
 
@@ -101,10 +90,6 @@ preprocessor = ColumnTransformer([
     ("cat", categorical_pipeline, categorical_cols)
 ])
 
-# =====================================
-# 6. بناء Random Forest
-# =====================================
-
 model = make_pipeline(
     preprocessor,
     RandomForestRegressor(
@@ -114,23 +99,13 @@ model = make_pipeline(
     )
 )
 
-# =====================================
-# 7. تدريب النموذج
-# =====================================
-
 model.fit(X_train, y_train)
 
 print("\nRandom Forest training completed!")
 
-# =====================================
-# 8. التنبؤ على نفس اختبار CNN
-# =====================================
+
 
 predictions = model.predict(X_test)
-
-# =====================================
-# 9. تقييم النموذج
-# =====================================
 
 mae = mean_absolute_error(y_test, predictions)
 
@@ -146,10 +121,6 @@ print("MAE:", round(mae, 2), "USD")
 print("RMSE:", round(rmse, 2), "USD")
 print("R2 Score:", round(r2, 4))
 
-# =====================================
-# 10. حفظ التوقعات
-# =====================================
-
 results = pd.DataFrame({
     "house_id": test_ids,
     "actual_price": y_test.values,
@@ -163,8 +134,6 @@ results.to_csv(
     ),
     index=False
 )
-
-# حفظ النموذج
 joblib.dump(
     model,
     os.path.join(
