@@ -15,11 +15,10 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import make_pipeline
 from sklearn.ensemble import RandomForestRegressor
 
-# 1.Paths
 DATA_FOLDER = os.path.join("data", "row", "houses_dataset")
 PROCESSED = os.path.join(DATA_FOLDER, "processed")
 
-# 2. Load CNN data
+
 X_train = np.load(os.path.join(PROCESSED, "X_train.npy"))
 X_test = np.load(os.path.join(PROCESSED, "X_test.npy"))
 
@@ -29,7 +28,7 @@ y_test = np.load(os.path.join(PROCESSED, "y_test.npy"))
 train_ids = np.load(os.path.join(PROCESSED, "train_ids.npy"))
 test_ids = np.load(os.path.join(PROCESSED, "test_ids.npy"))
 
-# 3. Split training data
+
 split_index = int(len(X_train) * 0.8)
 
 X_base = X_train[:split_index]
@@ -45,7 +44,7 @@ print("Base training houses:", len(base_ids))
 print("Fusion training houses:", len(meta_ids))
 print("Test houses:", len(test_ids))
 
-# 4. Train CNN on base training houses only
+
 print("\nTraining CNN for fusion...")
 
 price_mean = y_base.mean()
@@ -82,7 +81,7 @@ cnn_model.fit(
     verbose=1
 )
 
-# CNN predictions
+
 cnn_meta_scaled = cnn_model.predict(
     preprocess_input(X_meta.copy()), verbose=0
 ).flatten()
@@ -94,7 +93,7 @@ cnn_test_scaled = cnn_model.predict(
 cnn_meta = cnn_meta_scaled * price_std + price_mean
 cnn_test = cnn_test_scaled * price_std + price_mean
 
-# 5. Train Random Forest on the SAME base houses
+
 print("\nTraining Random Forest for fusion...")
 
 df = pd.read_csv(os.path.join(DATA_FOLDER, "houses.csv"))
@@ -141,7 +140,6 @@ rf_model.fit(X_rf_base, y_base)
 rf_meta = rf_model.predict(X_rf_meta)
 rf_test = rf_model.predict(X_rf_test)
 
-# 6. Save predictions for Linear Regression
 validation_results = pd.DataFrame({
     "house_id": meta_ids,
     "actual_price": y_meta,
@@ -166,7 +164,7 @@ test_results.to_csv(
     index=False
 )
 
-# 7. Save base models
+
 cnn_model.save(os.path.join(PROCESSED, "fusion_cnn_model.keras"))
 
 joblib.dump(
