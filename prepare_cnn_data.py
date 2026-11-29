@@ -52,9 +52,7 @@ X = np.array(images, dtype=np.uint8)
 y = np.array(prices, dtype=np.float32)
 ids = np.array(house_ids)
 
-# =====================================
-# 5. حفظ النتائج
-# =====================================
+
 
 np.save(os.path.join(OUTPUT_FOLDER, "images.npy"), X)
 np.save(os.path.join(OUTPUT_FOLDER, "prices.npy"), y)
