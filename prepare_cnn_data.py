@@ -5,10 +5,6 @@ import pandas as pd
 from PIL import Image
 from tqdm import tqdm
 
-# ====================================
-# 1. تحديد مسارات البيانات
-# =====================================
-
 DATA_FOLDER = os.path.join(
     "data",
     "row",
@@ -20,18 +16,10 @@ OUTPUT_FOLDER = os.path.join(DATA_FOLDER, "processed")
 
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
-# =====================================
-# 2. قراءة بيانات المنازل
-# =====================================
 
 df = pd.read_csv(CSV_PATH)
 
 print("Number of houses:", len(df))
-
-# =====================================
-# 3. تحميل الصور ومعالجتها
-# =====================================
-
 images = []
 prices = []
 house_ids = []
@@ -58,9 +46,7 @@ for _, row in tqdm(df.iterrows(), total=len(df)):
     except Exception as error:
         print("Error:", row["image_path"], error)
 
-# =====================================
-# 4. تحويل القوائم إلى NumPy Arrays
-# =====================================
+
 
 X = np.array(images, dtype=np.uint8)
 y = np.array(prices, dtype=np.float32)
