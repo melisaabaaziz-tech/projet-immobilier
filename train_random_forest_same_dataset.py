@@ -24,9 +24,7 @@ PROCESSED_FOLDER = os.path.join(
     DATA_FOLDER, "processed"
 )
 
-# =====================================
-# 2. تحميل Dataset المشترك
-# ====================================
+
 
 df = pd.read_csv(
     os.path.join(DATA_FOLDER, "houses.csv")
