@@ -72,10 +72,6 @@ numeric_cols = [
 
 categorical_cols = ["zipcode"]
 
-# =====================================
-# 5. تجهيز البيانات
-# =====================================
-
 numeric_pipeline = make_pipeline(
     SimpleImputer(strategy="median")
 )
